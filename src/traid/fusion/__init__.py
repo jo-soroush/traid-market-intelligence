@@ -20,3 +20,9 @@ __all__ = ["AmbiguousEnumTypeError", "IdentityEncodingError", "Unordered", "id_d
            "MetricObservation", "MetricState", "RawIdentity", "SourceReportedContradiction", "UtcDatetime",
            "SeriesKey", "Slot", "SlotClaim", "SlotInstant", "SlotPeriod", "SlotWindow",
            "exposed_content_id", "series_id", "slot_id", "Delivery", "InputSetRef", "input_set_id", "observation_id"]
+
+from traid.fusion.methodology_identity import (
+    ConfigEntry, ConfigField, ConfigRecord, Methodology, NamedDigest, methodology_id,
+)
+
+__all__ += ["ConfigEntry", "ConfigField", "ConfigRecord", "Methodology", "NamedDigest", "methodology_id"]

@@ -432,7 +432,15 @@ def test_fusion_package_imports_only_the_standard_library_and_itself():
             "traid.fusion.models": {"Basis", "Coverage", "MetricObservation"},
             "traid.fusion.serialization": {"id_digest"},
         },
+        "methodology_identity.py": {
+            "__future__": {"annotations"}, "datetime": {"datetime", "timedelta", "timezone"},
+            "decimal": {"Decimal"}, "typing": {"Annotated", "Any"},
+            "pydantic": {"BeforeValidator", "ConfigDict", "Field", "PlainValidator", "model_validator", "validate_call"},
+            "traid.fusion.models": {"FusionModel"},
+            "traid.fusion.serialization": {"id_digest", "id_enc"},
+        },
         "__init__.py": {
+            "traid.fusion.methodology_identity": {"ConfigEntry", "ConfigField", "ConfigRecord", "Methodology", "NamedDigest", "methodology_id"},
             "traid.fusion.serialization": serializer_exports, "traid.fusion.models": model_exports,
             "traid.fusion.identity": {"SeriesKey", "Slot", "SlotClaim", "SlotInstant", "SlotPeriod", "SlotWindow",
                                       "exposed_content_id", "series_id", "slot_id"},

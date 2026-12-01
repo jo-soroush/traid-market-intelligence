@@ -246,7 +246,7 @@ print("\\n".join(observation_id(**arguments(i)) for i in range(6)))
 def test_public_scope_and_plain_composition():
     assert fusion.observation_id is observation_id
     assert fusion.ROLE_RULES_ACTIVE == ()
-    assert not {"EvidenceUnit", "Methodology", "methodology_id", "assessment_id", "ac_id", "fuse"} & set(vars(fusion))
+    assert not {"EvidenceUnit", "assessment_id", "ac_id", "fuse"} & set(vars(fusion))
     tree = ast.parse(Path(module.__file__).read_text())
     functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
     assert [f.name for f in functions] == ["observation_id"]

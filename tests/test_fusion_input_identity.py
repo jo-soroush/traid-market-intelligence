@@ -284,8 +284,7 @@ print(json.dumps([input_set_id(r) for r in refs]))
 
 def test_identity_equality_carries_no_lineage_or_source_mapping_authority():
     assert input_set_id(ref(state="UNAVAILABLE", digest=None, delivery=None)) == VECTORS[2]
-    assert not {"methodology_id", "assessment_id", "Methodology", "EvidenceUnit",
-                "fuse", "LineageEdge", "Relation"} & set(vars(fusion))
+    assert not {"assessment_id", "EvidenceUnit", "fuse", "LineageEdge", "Relation"} & set(vars(fusion))
     assert fusion.ROLE_RULES_ACTIVE == ()
     assert {x.value for x in fusion.EvidenceRole} == {"DESCRIPTIVE_ONLY", "MISSING", "STALE", "UNVERIFIED", "INELIGIBLE"}
     tree = ast.parse(Path(module.__file__).read_text())
