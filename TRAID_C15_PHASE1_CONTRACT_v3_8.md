@@ -3,6 +3,8 @@
 **Version identifier:** `C15-P1-CONTRACT-v3.8` (owner-approved design promotion: 2026-11-25)
 **v3.8 status: OWNER-APPROVED DESIGN / INDEPENDENT AUDIT FINAL_VERDICT: PASS (reported by the owner).** The owner approved this corrected design after B1–B3 resolution and N1–N3 correction verification; N4–N8 remain nonblocking, disclosed future considerations. This official copy promotes the approved proposal without changing its technical requirements, projections, fixtures or deferred gates. v3.8 supersedes v3.6 as the Phase 1 design baseline; the historical v3.6 contract and original proposal remain unchanged. This is an agent-audit result, not a GitHub-native review. C15 remains OPEN and Phase 1 partial. Contract approval does not authorize implementation: Slice 6 requires separate explicit owner authorization. Slice 7, C16 and Phase 2 are not authorized. No mapping, C13 routing, relation, adapter, runtime equivalence or assessment functionality is activated. Codex authored the remediation and does not claim independent approval of its own changes.
 
+**Assessment Content design amendment:** [§28](#28-assessment-content-and-identity--approved-design) records the separately reviewed, owner-approved C09 funding design. It specifies AssessmentContent and `ac_id` without authorizing implementation. The v3.8 methodology promotion record above describes its original scope.
+
 **Promotion metadata precedence:** Carried-over PROPOSED labels describe the design as drafted; its approved requirements are normative in this official copy. Historical amendment records and drafting disclosures are preserved as history, not current approval status. The §25.17 checklist is retained as the pre-approval record, not an authorization checklist newly completed by this promotion. All unresolved [O]/[U] items, illustrative/unapproved mappings and explicit future activation gates remain unresolved or inactive. No owner option or source-mapping decision is silently selected.
 **Historical v3.7 drafting note (that draft subsequently received an independent FAIL; retained as history, not current approval):** this file is a complete copy of `TRAID_C15_PHASE1_CONTRACT_v3_6.md` with one amendment added as §25 and a change table in §26. §25 covers methodology identity only: the closed seven-field `Methodology` model, `methodology_id`, their validation and serialization rules, and the methodology-equivalence safeguards that future comparison rules must obey. It also covers the requirements for future source mappings, with an **EMPTY** mapping registry, and golden vectors. Pointer sentences are appended to these inherited lines, and no other inherited text is edited:
 - the §3.2 L6 row and the §3.2 `methodology_id` line;
@@ -100,7 +102,7 @@ All hashes use `HID(tag, value) = sha256(ID_JSON({"tag": tag, "v": ID_ENC(value)
 | L4 | `metrics` | tuple of `MetricObservation` (below). Source-exposed material economic metrics **[v3.4: ascending, unique, see §19.4]** | no | `metrics_id` |
 | L5 | `input_set_ref` | `{digest: [algorithm, sha256] or null, delivery: {source_type, source_id, received_timestamp, ...}}` **[v3.5: closed `InputSetRef`, see §21]** | **yes** | `input_set_id` |
 | L6 | `methodology` | `MI`: engine and schema version, source-exposed config, rule/mapping digests, quality-policy version, hidden-input codes **[v3.7 PROPOSED: closed seven-field `Methodology`, see §25.3]** | no | `methodology_id` |
-| L7 | `assessment_content` (`AC`) | every other exposed field (states, reasons, quality verdicts, limitations) | no | `ac_id` |
+| L7 | `assessment_content` (`AC`) | every other exposed field (states, reasons, quality verdicts, limitations). For `C09_FUNDING`, the closed projection specified in §28. Excluded receipt and supply diagnostics remain in source reporting. L7 remains receipt-insensitive. This amendment leaves other source variants undefined. | no | `ac_id` |
 
 Derived identifiers [P]:
 
@@ -435,6 +437,8 @@ All report evaluation times must equal T. A report at another T is retained in `
 
 Timestamp roles: **OBSERVED** (after T ⇒ `FUTURE_OBSERVATION`), **RECEIPT** (after T ⇒ `FUTURE_AVAILABILITY`), **WINDOW_BOUND** (consistency only), **SCHEDULED_FOR** (may be after T; FOMC `calendar_provenance.received_timestamp ≤ T` checked; series carry `SCHEDULE_AVAILABILITY_NOT_EXPOSED_BY_C12_REPORT`).
 A unit excluded for a future timestamp is recorded as `{kind, report_ref, reasons, content_withheld=true}`; its content enters no identity, relation, group or count. (Unchanged from v2.)
+
+At registration, present AC quality time must match source report time and evaluation `T`. Structural AC admission does not satisfy source-availability checks. Excluded future content enters no registered AC identity. See §28.11.
 
 ### 6.4 Documented limits [P]
 
@@ -986,7 +990,7 @@ Verified behaviors (scratch probes, serializer at `3c088a9`):
 - **Wallet references:** `wr1:` remains unapproved, so no C11 key may be produced.
 - **L5 and Delivery:** the open `...` tail of the v3.3 `delivery` object and the four delivery states (complete, newest-record-only, unavailable, known-empty) need an amendment before `input_set_id` can be pinned. C08 `provenance=None` conflates "no retained trade" with "integrity failed", so it cannot be read as known-empty.
 - **Methodology:** a type policy for nested or typed config values is needed (see §19.1).
-- **`ac_id`:** no formula, tag or prefix exists (v3.3 §3.2 and R3a).
+- **`ac_id`:** §28 specifies `ac_id` for `C09_FUNDING` only. Other variants remain unresolved. Specification of this identity grants no implementation or `assessment_id` integration authorization.
 - **`coverage_id` and `metrics_id`:** appear only in the §3.2 "Hashed into" column and are treated here as unresolved notation, not as required identities.
 
 ---
@@ -1995,6 +1999,8 @@ The future relations slice must test this behavior (§25.16, AT-MT-REL). These c
 
    The `ac_id`-difference branches of R3a and R4b **must not be activated** until those assertions are bound or excluded. This is a blocker for the relations slice.
 
+   AC may carry reported continuity, recovery and coverage attributes or effects. Their presence does not bind or verify the invocation, assertion authority or complete assertion set. The `ac_id`-difference branches of R3a and R4b remain inactive until the existing binding or exclusion condition is satisfied under a separately approved contract. See §28.12.
+
 ### 25.14 Golden vectors and complete ID_JSON fixtures [PROPOSED]
 
 **Provenance of these values.** Each vector was computed in a scratch run on `main` at `ebb9cf9` by two encoders:
@@ -2300,3 +2306,324 @@ This is the complete substantive remediation inventory. The v3.7 proposal, offic
 - General R3c/non-delivery R4d labels/effects, R1/R2 methodology-state decisions, unequal digest availability and binding of caller continuity/recovery/coverage assertions remain future relations dependencies. The equal-D partition correction is not a claim of full relations readiness. No runtime evaluator, mapping-validation evidence type or production registry is implemented or authorized.
 - The C09 version-bump limitation and open C10 schema-version source remain disclosed. No source adapter, assessment identity/content, EvidenceUnit, relation/lineage engine, fuse(), active role, score, forecast, AI-derived authority, Slice 7 or C16 is authorized.
 - C15 remains OPEN; Phase 1 remains partial; the canonical Exit Gate and Closure Rule are untouched. v3.8 has no approval or activation status. A separate independent reviewer must assess this remediation.
+
+---
+
+## 28. Assessment Content and identity — approved design
+
+**Authority.** The owner approved AC-D1–AC-D10 and the final design after Claude’s independent final confirmation (PASS). This approval specifies the C09 funding contract only. AC-D11 stays deferred. Implementation requires separate explicit owner authorization.
+
+The final decisions approve the existing Fusion timestamp admission (§28.6), the source literals and exact reported version strings (§§28.3–28.4, 28.8), the initial report schema pin of `"1.0"` (§28.8), the future policy consistency rule behind a separately approved binding (§28.9), the `ac_id(content)` API, prefix, tag and framing (§28.10), and fixtures AC-G0–G3 (§28.14). The approved clarifications are recorded in the L7 row, §19.11, §6.3 and §25.13(7). No source-to-Methodology binding is approved or activated here.
+
+This amendment supersedes the earlier deferral of AssessmentContent and `ac_id` only at the design-contract level and only for this variant. Earlier slice boundaries remain in force. Section 5 routing and §25.12 precedence and relation requirements continue to apply.
+
+### 28.1 Purpose and scope
+
+AssessmentContent represents selected reported assessment outcomes for C09 funding. ac_id identifies the canonical projection of that supplied content, subject to ordinary hash assumptions.
+
+Equality does not establish source authenticity, complete provenance, shared inputs, invocation completeness, assertion truth, Methodology equivalence, temporal eligibility, comparability or independent confirmation. The API produces no relation, evidence role, eligibility finding or trading decision.
+
+### 28.2 Envelope and payload
+
+The closed envelope has exactly two required fields:
+
+```text
+AssessmentContent:
+    kind: Literal["C09_FUNDING"]
+    payload: C09FundingAssessmentContent
+```
+
+The closed payload has exactly six required fields:
+
+| Field | Admitted value | Source correspondence |
+|---|---|---|
+| source_schema_version | Exact string "1.0" | report.schema_version |
+| quality | C09FundingReportedQuality or explicit None | Selected fields of report.funding.quality |
+| trusted_for_current_use | Exact bool | report.funding.trusted_for_current_use |
+| reasons | Exact tuple of exact strings | report.funding.reasons |
+| report_units_provider_verified | Exact bool, value False | report.units_provider_verified |
+| report_limitations | Exact tuple of exact strings | report.limitations |
+
+All fields are required, including nullable fields. There are no defaults. The two report_… fields describe report-level qualifications. The discriminator identifies the structural variant and carries no evidence of who produced it.
+
+### 28.3 Reported quality
+
+C09FundingReportedQuality has exactly fourteen required fields. Each corresponds to the same-named field in the source QualityAssessment.
+
+| Field | Source type | AC domain |
+|---|---|---|
+| schema_version | str | Exact reported string |
+| capability | Capability | Exact "funding" |
+| state | DataQualityState | Exact "LIVE", "DELAYED", "STALE" or "UNAVAILABLE" |
+| coverage_availability | CapabilityAvailability | Exact "SUPPORTED", "LIMITED" or "UNAVAILABLE" |
+| coverage_limitation | `str \| None` | Exact reported string or None |
+| provenance_quality | ProvenanceQuality | Exact "COMPLETE" |
+| freshness_basis | FreshnessBasis | Exact "SOURCE_TIMESTAMP" |
+| source_age | `timedelta \| None` | Exact nonnegative timedelta or None |
+| evaluation_time | datetime | Existing Fusion UtcDatetime under §28.6 |
+| policy_version | str | Exact reported string |
+| continuity | ContinuityStatus | Exact "PROVEN", "UNKNOWN" or "GAP_RISK" |
+| recovery | RecoveryStatus | Exact "NONE", "RECOVERING" or "RECOVERED_WITHOUT_REPLAY_PROOF" |
+| reasons | tuple[str, ...] | Exact nonempty tuple of exact strings |
+| trusted_for_current_use | bool | Exact boolean |
+
+Source enum counterparts use their explicit .value strings. The structural API rejects enum instances. Capability.FUNDING.value is lowercase "funding". Receipt-based freshness, unavailable freshness basis and limited provenance are outside this variant. The reported "COMPLETE" category carries no C15 completeness guarantee.
+
+The source’s fifteenth quality field, receipt_age: timedelta | None, stays in the source report and is excluded from AC. Submitting it as an AC field fails closed. QualityAssessment (src/traid/quality/models.py:86) · Capability values (src/traid/exchange/contract_types.py:6) · C09 quality producer (src/traid/derivatives/analytics.py:288)
+
+### 28.4 Text and sequence rules
+
+| Field | Empty allowed | Null allowed | Rule |
+|---|---:|---:|---|
+| kind | No | No | Exact "C09_FUNDING" |
+| source_schema_version | No | No | Exact "1.0" |
+| Quality schema_version | Yes | No | Exact string, already stripped |
+| Quality policy_version | Yes | No | Exact string, already stripped |
+| Quality coverage_limitation | Yes | Yes | Exact string, already stripped, or None |
+| Each payload reason | Yes | No | Exact string, already stripped |
+| Each quality reason | Yes | No | Exact string, already stripped |
+| Each report limitation | Yes | No | Exact string, already stripped |
+| Remaining quality literal fields | No | No | Exact string from the domain in §28.3 |
+
+“Already stripped” requires value == value.strip(). Reject padded inputs without trimming. Preserve interior whitespace and Unicode spelling. Preserve None and "" as distinct coverage limitation values. The reported text domains reflect the source models after source-side validation.
+
+Preserve order and multiplicity for all reasons and limitations. Do not sort, deduplicate or reconstruct entries. Tuple-level constraints and the trust rules still apply. In particular, allowing empty reason elements does not allow an empty quality-reasons tuple. Quality model configuration (src/traid/quality/models.py:19) · Canonical model configuration (src/traid/domain/models.py:36)
+
+### 28.5 Field ownership and exclusions
+
+| C09 field or group | Disposition |
+|---|---|
+| report.schema_version | Included as source_schema_version |
+| report.funding.quality | Fourteen fields included according to §28.3. receipt_age remains an original reported diagnostic. |
+| report.funding.trusted_for_current_use, .reasons | Included as section outcomes |
+| report.units_provider_verified, .limitations | Included as report-owned qualifications |
+| report.formula_version, .config including config schema, and funding.lookback_hours | Outside AC. Methodology or source-report context. |
+| report.symbol, funding.latest_start, funding.interval | Outside AC. Series, slot or window context. |
+| report.evaluation_time | Outside the six-key payload. Use it at registration and compare it with included quality time when present. |
+| funding.schema_version | Outside AC. Preserve the source section version without substituting it for the report version. |
+| funding.provenance, including digest, algorithm, delivery and coverage fields | Outside AC. Preserve it for source registration and applicable Observation layers. |
+| funding.input_count, .duplicate_count, .not_yet_received_count, .retained_count, .bars_behind | Outside AC. Preserve them in original source reporting. |
+| funding.latest_rate, .cumulative_funding, .mean_hourly_funding, including metric metadata | Outside AC. Observation content. |
+| report.candles, .open_interest, .basis | Outside the funding AC variant. Preserve them in their source paths. |
+
+Do not reintroduce excluded values through extra keys, alternate digests, concatenated diagnostic text or metadata wrappers. This field inventory does not approve any adapter mapping. C09 report and section models (src/traid/derivatives/analytics.py:155)
+
+### 28.6 Strict admission and timestamps
+
+The three AC-family models are frozen and closed. At each model boundary, admit exact ordinary dictionaries and exact instances of the corresponding AC-family model. Reject dictionary, model and tuple subclasses, arbitrary mappings, and source-report models substituted for AC models. Enforce exact field and container types before Pydantic coercion. Integer 0 is inadmissible in a boolean field.
+
+Revalidate recursively, including values created or updated through unvalidated Pydantic paths. Reject missing, extra, malformed, cyclic or unsupported input before hashing. Retain no mutable construction objects, leave caller inputs intact, and return no fallback identity. A fully valid instance can pass after revalidation regardless of how it was originally constructed.
+
+quality.evaluation_time admits either an exact aware datetime with an existing supported timezone type or an exact str accepted by unchanged Fusion UtcDatetime. This is the only explicit text-to-nontext admission. It takes place at the timestamp boundary before generic Pydantic coercion. Both forms use the existing Fusion validator.
+
+The text grammar permits a full ISO date and time with T, seconds, optional one-to-six fractional digits, and Z or a signed HH:MM offset. Existing calendar, clock and UTC-range checks apply. Reject numeric strings, naive times, malformed dates, overprecision, subclasses and unsupported timezones. Unsupported timezone callbacks must remain uncalled. Normalize accepted values to UTC with existing fold handling. Equivalent supported datetime and ISO inputs produce the same projection. Source age has no numeric or text conversion. Direct raw-JSON model admission remains outside this amendment. Fusion timestamp validator (src/traid/fusion/models.py:23)
+
+### 28.7 Consistency
+
+Quality reasons must be nonempty and a supplied source age must be nonnegative. Quality trust True requires all of the following:
+
+- State LIVE, coverage SUPPORTED, and coverage limitation None or "".
+- Complete reported provenance and source-timestamp freshness.
+- Non-null source age, continuity PROVEN, and recovery NONE.
+- Reasons exactly ("QUALITY_WITHIN_POLICY",).
+
+Payload trust True requires present quality, quality trust True, and empty payload reasons. Both trust implications are one-way. False payload trust with trusted quality and empty section reasons remains admissible. Null quality requires false payload trust and does not determine why quality is absent.
+
+report_limitations must contain UNITS_CALLER_ASSERTED_NOT_PROVIDER_VERIFIED. Preserve its position and repetitions. Reject a missing mandatory qualification rather than inserting it. Quality trust validator (src/traid/quality/models.py:120) · C09 section trust and report qualification checks (src/traid/derivatives/analytics.py:170)
+
+### 28.8 Version and literal policy
+
+- Source validator constraints. C09’s report schema derives from CanonicalModel, which checks its schema version against the supported value, currently "1.0". DerivativesReport rejects provider-verified units. Preserve the required unit limitation. CanonicalModel (src/traid/domain/models.py:36) · Report validator (src/traid/derivatives/analytics.py:226)
+- Producer constraints. The current funding producer supplies capability funding, provenance quality COMPLETE and freshness basis SOURCE_TIMESTAMP. AC pins these to bound the variant to source-time funding assessment. Funding quality call (src/traid/derivatives/analytics.py:540) · Quality construction (src/traid/derivatives/analytics.py:288)
+- Reported version strings. QualityAssessment.schema_version and .policy_version are source str fields. Defaults and current producer constants do not make those fields literal domains in the source model. Preserve their exact reported values under §28.4. The registration check in §28.9 has a separate purpose and does not alter structural admission. None of these attributes authenticates the report or discharges hidden inputs. Quality schema (src/traid/quality/models.py:86)
+
+AC-D9 approves the source path report.schema_version. The owner also approved the initial "1.0" pin. Reject a bumped schema until reviewed expansion establishes compatible extraction and identity behavior and specifies whether the existing tag still applies.
+
+The report schema path is distinct from report.funding.schema_version, report.funding.quality.schema_version, report.formula_version, and the separately approved C10 Methodology path report.rules.schema_version.
+
+### 28.9 Policy-version consistency at future registration
+
+report.funding.quality.policy_version carries the reported quality policy. C09 sets it from FRESHNESS_POLICY_VERSION = "c09-hourly-freshness-1" on the c09-derivatives-1 producer path. Methodology.quality_policy_version is structurally nullable. Official v3.8 §25.8 specifies a C09 MAPPING_CONSTANT bound to this engine, including the case where section quality is absent. The candidate mapping remains gated. C09 freshness policy constant (src/traid/derivatives/analytics.py:60) · Methodology field (src/traid/fusion/methodology_identity.py:111) · [§25.8 mapping constant](#258-quality-policy-design-design-a-proposed)
+
+Future registration rule, conditional on separately approved binding. Apply the check only when a separately approved mapping binds the source report and Methodology to the supported C09 engine. Require Methodology.quality_policy_version to equal the mapping constant. When report quality is present, also require exact equality of its reported policy version to that constant. A null Methodology policy, a mismatch, or an empty reported policy version fails the applicable check. Reject the unit from that mapped registration path and retain the original evidence under the applicable exclusion handling. Do not rewrite versions or retry with a fallback mapping.
+
+When report quality is absent, keep AC quality null. There is no quality field to compare. The mapped Methodology still takes the constant according to §25.8. A missing required policy_version inside present AC quality fails structural validation. Without an approved mapping and binding, the check is deferred and the unit cannot acquire mapped status.
+
+The source-to-constant check and absent-quality derivation are inherited from §25.8. Making both supplied registration representations agree with that binding is the approved clarification. Equality is a consistency check. It cannot prove policy completeness, establish Methodology equivalence or activate relations.
+
+### 28.10 Canonical projection and identity
+
+Construct Q and P explicitly after complete validation:
+
+```text
+Q = None if quality is None, otherwise {
+  "schema_version": quality.schema_version,
+  "capability": quality.capability,
+  "state": quality.state,
+  "coverage_availability": quality.coverage_availability,
+  "coverage_limitation": quality.coverage_limitation,
+  "provenance_quality": quality.provenance_quality,
+  "freshness_basis": quality.freshness_basis,
+  "source_age": quality.source_age,
+  "evaluation_time": quality.evaluation_time,
+  "policy_version": quality.policy_version,
+  "continuity": quality.continuity,
+  "recovery": quality.recovery,
+  "reasons": quality.reasons,
+  "trusted_for_current_use": quality.trusted_for_current_use
+}
+
+P = {
+  "kind": content.kind,
+  "payload": {
+    "source_schema_version": payload.source_schema_version,
+    "quality": Q,
+    "trusted_for_current_use": payload.trusted_for_current_use,
+    "reasons": payload.reasons,
+    "report_units_provider_verified": payload.report_units_provider_verified,
+    "report_limitations": payload.report_limitations
+  }
+}
+```
+
+The ac_id(content) entry point uses §28.6 admission. Its result is:
+
+```text
+"ac1:" + id_digest("c15.ac.v1", P)
+```
+
+Make one digest call after validation, using exact dictionaries, tuples, primitive values, explicit nulls, normalized datetimes and exact timedeltas. The projection has exactly 2/6/14 keys when quality is present. No source enum or model object reaches the serializer. Do not use automatic dumps, including dump-then-reshape, direct base-class dump methods, Pydantic serializer access or adapter-based dumps.
+
+Use the existing double-encoded canonical frame. The SHA-256 input is the ASCII bytes of ID_JSON({"tag": "c15.ac.v1", "v": ID_ENC(P)}). ID_JSON(P) alone is insufficient. Exceptions must occur before hashing invalid input. No new public error taxonomy is required. Fusion serializer (src/traid/fusion/serialization.py:206)
+
+### 28.11 Receipt insensitivity and temporal registration
+
+For valid C09 funding inputs, hold fixed the distinct admitted record content, including source, instrument, observation timestamps and rates, along with relevant configuration, evaluation time, coverage, continuity and recovery. Changing only receipt metadata or adding a redundant delivery of already admitted content must leave ac_id equal. A receipt change must preserve the record’s admission at the evaluation cutoff for this invariant to apply. C09 selects a representative for each set of equivalent deliveries and derives quality from the source-time anchor and interval position. The receipt-derived age and supply counters stay outside AC. C09 receipt filter (src/traid/derivatives/analytics.py:237) · Deduplication (src/traid/derivatives/analytics.py:315) · Funding assessment (src/traid/derivatives/analytics.py:490)
+
+| Change | Treatment |
+|---|---|
+| Delivery metadata changes under the invariant’s input preconditions | L5 and Observation can change. AC stays equal. |
+| Redundant delivery is added under the same preconditions | Excluded supply counts may change. AC stays equal. |
+| Different source record content is selected | Re-evaluate the reported assessment. AC equality is not guaranteed. |
+| Receipt crosses the evaluation cutoff | Re-evaluate temporal eligibility and admitted content. Post-T content cannot enter registered as-of evidence. |
+| Reported state, qualification or other included outcome changes | The changed outcome can change AC. It does not activate conflict routing. |
+| Evaluation time changes | Included quality time or source age can change AC. This is separate from receipt sensitivity. |
+
+AC performs no clock or eligibility check. At future registration, require report time and quality time, when present, to equal T. Do not invent a quality timestamp for null quality. Apply v3.8 §6.3 exclusions before producing a registered identity for excluded content. Preserve §6.4’s limited receipt visibility caveat.
+
+### 28.12 Assertions, conflicts and source authority
+
+Reported coverage, continuity and recovery can affect quality and withholding. AC preserves their reported effects. It binds neither original invocation arguments nor their authority or truth.
+
+The ac_id-difference branches of R3a and R4b remain inactive under §25.13(7) until separately approved binding or exclusion requirements are satisfied. AC inequality alone is insufficient evidence for a definitive conflict. Preserve §5 and §25.12 prerequisites, precedence and outcomes. This clause does not permanently remove R3a or R4b.
+
+Preserve C09 FUNDING_CONFLICT and CANDLE_CONFLICT as source-reported reasons. Keep candle reasons in their source path. Neither reason creates a C15 relation automatically. Blocked and no-observation sections may have a structurally valid null-quality AC. It does not supply missing provenance or authorize constructing a source, slot, Observation, KNOWN_EMPTY or relation.
+
+Null-quality AC alone is not a basis for NO_OBSERVATION; existing Observation-layer rules determine the applicable basis. The existing v3.8 C09 funding row retains its NO_OBSERVATION behavior when funding provenance is None. See the C09 funding row in §3.7.
+
+Keep private AI bindings, raw request content and wallet data outside AC. Reported text remains untrusted source content. Any future public registration must assess publication eligibility separately and withhold unsafe content without rewriting identity-bearing text. See §25.13(7) and the C09 empty funding path (src/traid/derivatives/analytics.py:537).
+
+### 28.13 Acceptance cases
+
+Structural identity cases
+
+| Case | Required result |
+|---|---|
+| Equivalent dictionaries and AC models | Equal projection and ID. Caller inputs remain intact. |
+| Missing or extra fields, subclasses, arbitrary mappings, enum coercion, bool/int substitutions | Reject before digest. Explicit null and omission remain distinct. |
+| Timestamp admission | Exact datetime and equivalent strict ISO text match. Reject timestamps in unsupported forms, excessive fractional precision, datetime/string subclasses and hostile timezones. Hostile callbacks remain uncalled. |
+| Invalid nested instances or copy updates | Revalidation rejects them with zero digest calls. |
+| Fixed literals and version policy | Reject "FUNDING", receipt-derived freshness, limited provenance, provider-verified units and unsupported report schema. Preserve admissible exact quality version strings. |
+| Text and sequences | Null and empty limitations differ. Padded text fails. Valid tuple order and multiplicity changes affect identity. |
+| Trust and qualifications | Enforce both one-way rules and require the mandatory unit limitation. Accept null quality with false trust and source-valid negative-trust snapshots. |
+| Explicit projection | A delegating spy captures exactly one call with the expected domain and exact 2/6/14 plain projection. Dump-method traps and source inspection catch dump-then-reshape implementations. |
+| Canonical encoding | Match independently derived typed inputs, JSON, ac1: identifiers and digest framing. Preserve identity across repeats, dictionary insertion orders and process hash seeds. |
+| Scope | The AC API produces a structural identifier. Verify absence of adapters, registry population, relations, lineage, active roles and authority changes. |
+
+Future source adapter and registration cases
+
+| Case | Required result |
+|---|---|
+| Four admitted funding records plus a later pre-T duplicate | Counts move from (4,0,0) to (5,1,0). With the §28.11 input preconditions fixed, AC stays equal. |
+| Same base plus post-T duplicate | Counts move to (5,0,1). The duplicate is outside the evaluation cutoff and leaves the admitted records unchanged. AC stays equal. Future-delivery diagnostics stay outside canonical AC and as-of evidence counts. |
+| Selected receipt changes without changing admission | Hold the other §28.11 source inputs fixed. L5 and Observation may change. AC stays equal. |
+| Different caller assertions, equal retained inputs | Preserve different reported qualifications when present. They can change AC without activating a relation. An empty section can yield equal AC for different invocation assertions. |
+| Equal structural Observation and Methodology, different reported trust | AC may differ. The §25.13(7) gate still applies. A present-to-withheld metric change can also change Observation. |
+| Blocked or no-observation section | Preserve source reasons, null quality/provenance and false trust as reported. Apply the existing C09 funding NO_OBSERVATION rule when provenance is None. Null quality alone does not determine the basis. Invent no observation, positive emptiness evidence or relation. |
+| Candle conflict | Preserve the candle reason in its original path without importing it into funding AC or creating a definitive conflict. |
+| Report/quality time mismatch or future receipt | Apply §6.3 without relabeling time or hashing excluded content into registered AC. |
+| Approved mapping and present quality, with all three policy versions equal | Pass the version consistency check only. |
+| Approved mapping and differing or empty reported version, or null/different Methodology version | Fail mapped registration. Preserve original values. |
+| Approved mapping and absent quality | Keep AC quality null. Require the Methodology mapping constant. |
+| Mapping or binding unavailable | No mapped registration or inferred policy equivalence. |
+
+### 28.14 Golden fixtures and compatibility
+
+AC-G0–G3 are owner-approved fixtures. The base typed projection and exact variants below specify each fixture’s complete ID_JSON(P) and digest-envelope bytes through §28.10. Preserve independent expectations and negative controls for omitted keys, wrong tag, single encoding, tuple reordering and null/empty substitution.
+
+Future changes to variants, admitted source domains, normalization or identity semantics require review and owner approval. Any intentional compatibility break must declare its tag and prefix policy. Existing Slice 1–6 APIs and closed decisions retain their existing scope.
+
+#### Approved vector definitions
+
+| Vector | Exact definition relative to G3 | Approved identifier |
+|---|---|---|
+| AC-G0 | Keep only the first report limitation, set quality=None, set payload trust to False, and use ("NO_FUNDING_OBSERVATIONS",) for payload reasons. | ac1:be5d17c49b1db2c969c929409090e5ee0a7073d8d306804a3b0ac9919c666aa7 |
+| AC-G1 | Keep only the first report limitation. | ac1:c8f9569d07356ba9a1918947429d4783dc544198df6a54c4dadbd25717be0899 |
+| AC-G2 | Apply G1 and set quality.coverage_limitation="". | ac1:6a1dd6d0874e2dd1043639fc4a71a5459bfe5d0a6983d422b633dbcfb3a1519b |
+| AC-G3 | Complete producer projection below. | ac1:7e8a2b895d1a5495697fa3da37f6d1ca234f18ddd9cc52ec8c285f6cc2b4c887 |
+
+#### AC-G3 — Producer fixture
+
+Load tests/test_derivatives.py via runpy.run_path and call run(fs=rates(["0.0001"] * 4)). The helpers call the actual C09 analyze_derivatives with zero candles, supported candle and funding coverage, continuity PROVEN, recovery NONE, and evaluation at 2026-10-15T12:05:00Z. Config uses BTC/BTC/USD, ATR period 3, volatility period 2, momentum lookbacks (1, 2), funding lookback 4 hours and no session start. The four BTC funding records have exact Decimal("0.0001") rates, source fixture, type public_info, and source ID fundingHistory. Record and source times run hourly from 09:00:00.035Z through 12:00:00.035Z on that date. Each receipt is two seconds after its corresponding source time. C09 fixture helpers (tests/test_derivatives.py:23–66)
+
+Complete typed projection:
+
+```python
+{
+    "kind": "C09_FUNDING",
+    "payload": {
+        "source_schema_version": "1.0",
+        "quality": {
+            "schema_version": "1.0",
+            "capability": "funding",
+            "state": "LIVE",
+            "coverage_availability": "SUPPORTED",
+            "coverage_limitation": None,
+            "provenance_quality": "COMPLETE",
+            "freshness_basis": "SOURCE_TIMESTAMP",
+            "source_age": timedelta(seconds=300),
+            "evaluation_time": datetime(2026, 10, 15, 12, 5, tzinfo=timezone.utc),
+            "policy_version": "c09-hourly-freshness-1",
+            "continuity": "PROVEN",
+            "recovery": "NONE",
+            "reasons": ("QUALITY_WITHIN_POLICY",),
+            "trusted_for_current_use": True,
+        },
+        "trusted_for_current_use": True,
+        "reasons": (),
+        "report_units_provider_verified": False,
+        "report_limitations": (
+            "UNITS_CALLER_ASSERTED_NOT_PROVIDER_VERIFIED",
+            "VWAP_IS_CANDLE_HLC3_APPROXIMATION_NOT_TRADE_VWAP",
+            "CANDLE_VOLUME_READ_AS_BASE_ASSET_PROVIDER_DOCS_SILENT",
+            "VOLATILITY_PER_1H_BAR_NOT_ANNUALIZED",
+            "FUNDING_NOT_ANNUALIZED_NOT_PROJECTED",
+            "CANDLE_FINALITY_NOT_PROVEN_BY_RECEIPT_AFTER_CLOSE",
+            "NO_BACKFILL_INTERPOLATION_OR_GAP_REPAIR",
+            "INDICATORS_ARE_NOT_DIRECTION_OR_SIGNAL",
+        ),
+    },
+}
+```
+
+Complete ID_JSON(P):
+
+```json
+{"$":"map","v":[["kind","C09_FUNDING"],["payload",{"$":"map","v":[["quality",{"$":"map","v":[["capability","funding"],["continuity","PROVEN"],["coverage_availability","SUPPORTED"],["coverage_limitation",null],["evaluation_time",{"$":"dt","v":"2026-10-15T12:05:00.000000Z"}],["freshness_basis","SOURCE_TIMESTAMP"],["policy_version","c09-hourly-freshness-1"],["provenance_quality","COMPLETE"],["reasons",{"$":"seq","v":["QUALITY_WITHIN_POLICY"]}],["recovery","NONE"],["schema_version","1.0"],["source_age",{"$":"td","v":"300000000"}],["state","LIVE"],["trusted_for_current_use",true]]}],["reasons",{"$":"seq","v":[]}],["report_limitations",{"$":"seq","v":["UNITS_CALLER_ASSERTED_NOT_PROVIDER_VERIFIED","VWAP_IS_CANDLE_HLC3_APPROXIMATION_NOT_TRADE_VWAP","CANDLE_VOLUME_READ_AS_BASE_ASSET_PROVIDER_DOCS_SILENT","VOLATILITY_PER_1H_BAR_NOT_ANNUALIZED","FUNDING_NOT_ANNUALIZED_NOT_PROJECTED","CANDLE_FINALITY_NOT_PROVEN_BY_RECEIPT_AFTER_CLOSE","NO_BACKFILL_INTERPOLATION_OR_GAP_REPAIR","INDICATORS_ARE_NOT_DIRECTION_OR_SIGNAL"]}],["report_units_provider_verified",false],["source_schema_version","1.0"],["trusted_for_current_use",true]]}]]}
+```
+
+For the hash frame, interpret the JSON above as the inner encoded value, place it under "v" beside "tag": "c15.ac.v1", apply ID_JSON to that entire map, and hash its ASCII bytes.
+
+### 28.15 Scope and authority
+
+This amendment covers only the C09 funding structural schema and identity specification. assessment_id, EvidenceUnit, adapters, mapping registry entries, runtime Methodology equivalence, caller binding, relations, lineage, C13 routing, ETF/FOMC mapping, wallet references, AI authority, active support/contradict roles and fusion execution remain outside its authorization. C15 remains OPEN, Phase 1 PARTIAL. Implementation, Slice 7, C16 and Phase 2 require separate authorization.
